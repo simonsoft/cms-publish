@@ -69,7 +69,7 @@
 		<dependency>
 		    <groupId>se.simonsoft</groupId>
 		    <artifactId>cms-publish-config</artifactId>
-		    <version>1.4-PR142-SNAPSHOT</version>
+		    <version>${project.version}</version>
 		</dependency>
 		
 		<dependency>
