@@ -6,17 +6,29 @@
 	
 	<groupId>se.simonsoft.cms-publish</groupId>
 	<artifactId>cms-publish</artifactId>
-	<version>0.5.0-SNAPSHOT</version>
+	<version>${revision}</version>
 	<packaging>pom</packaging>
 	
-	<!-- An aggregate pom, soul purpose is to start build processes in its listed modules.
-	 This is not a parent pom, it do not define any own dependencies that it shares with its modules and it should not-->
+	<!-- The modules have independent parents. Jenkins reads the development line for config and REST here. -->
+	<properties>
+		<revision>2.0-SNAPSHOT</revision>
+		<!-- Deploy the module JARs only. This aggregator is not their parent. -->
+		<maven.deploy.skip>true</maven.deploy.skip>
+	</properties>
 	
 	<modules>
 		<module>cms-publish-config</module>
-		<module>cms-publish-interface</module>
-		<module>cms-publish-abxpe</module>
 		<module>cms-publish-rest</module>
-		<module>cms-publish-worker-webapp</module>
 	</modules>
+
+	<profiles>
+		<profile>
+			<id>legacy-modules</id>
+			<modules>
+				<module>cms-publish-interface</module>
+				<module>cms-publish-abxpe</module>
+				<module>cms-publish-worker-webapp</module>
+			</modules>
+		</profile>
+	</profiles>
 </project>
