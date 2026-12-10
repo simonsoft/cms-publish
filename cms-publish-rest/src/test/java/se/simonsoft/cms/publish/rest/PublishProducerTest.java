@@ -130,7 +130,8 @@ class PublishProducerTest {
 	void preservesFilterOrderWithoutMakingActiveOrVisibleGlobal() {
 		assertEquals(List.of("PublishConfigFilterPathnamebaseRegex", "PublishConfigFilterPathext",
 				"PublishConfigFilterPrerelease", "PublishConfigFilterAreaMain", "PublishConfigFilterStatus",
-				"PublishConfigFilterElementName", "PublishConfigFilterType", "PublishConfigFilterProfiling"),
+				"PublishConfigFilterElementName", "PublishConfigFilterType", "PublishConfigFilterProfiling",
+				"PublishConfigFilterTranslationLocale"),
 				filters.stream().map(filter -> filter.getClass().getSimpleName()).toList());
 		PublishConfig config = new PublishConfig();
 		config.setPrereleaseInclude(true);

@@ -30,6 +30,7 @@ import se.simonsoft.cms.publish.rest.config.filter.PublishConfigFilterPathnameba
 import se.simonsoft.cms.publish.rest.config.filter.PublishConfigFilterPrerelease;
 import se.simonsoft.cms.publish.rest.config.filter.PublishConfigFilterProfiling;
 import se.simonsoft.cms.publish.rest.config.filter.PublishConfigFilterStatus;
+import se.simonsoft.cms.publish.rest.config.filter.PublishConfigFilterTranslationLocale;
 import se.simonsoft.cms.publish.rest.config.filter.PublishConfigFilterType;
 
 /** Shared factories hold only configuration; each invocation creates its own job state. */
@@ -55,6 +56,7 @@ public class PublishProducer {
 		return List.of(new PublishConfigFilterPathnamebaseRegex(), new PublishConfigFilterPathext(),
 				new PublishConfigFilterPrerelease(), new PublishConfigFilterAreaMain(),
 				new PublishConfigFilterStatus(), new PublishConfigFilterElementName(),
-				new PublishConfigFilterType(), new PublishConfigFilterProfiling());
+				new PublishConfigFilterType(), new PublishConfigFilterProfiling(),
+				new PublishConfigFilterTranslationLocale());
 	}
 }

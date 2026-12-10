@@ -130,6 +130,30 @@ class PublishConfigurationCdiTest {
 	}
 
 	@Test
+	void filtersTranslationsByLocaleForManualStartsEventsAndVisibleConfigurations() {
+		CmsItemPublish translation = item("repo-a");
+		when(translation.isTranslation()).thenReturn(true);
+		when(translation.getTranslationLocale()).thenReturn("sv-SE");
+		String localeRule = """
+				{"active":true,"visible":true,"areaMainInclude":true,"prereleaseInclude":true,
+				 "translationLocaleInclude":%s}
+				""";
+		var rules = Map.of(
+				"swedish", localeRule.formatted("[\"sv-SE\"]"),
+				"german", localeRule.formatted("[\"de-DE\"]"),
+				"empty", localeRule.formatted("[]"),
+				"unrestricted", rule(true, true, "unrestricted"));
+		var folder = context(translation.getId(), rules);
+		when(dependencies.globalLookup.getConfig(any(), eq(CmsItemKind.Folder))).thenReturn(folder);
+
+		var allowed = Set.of("swedish", "empty", "unrestricted");
+		assertEquals(allowed, configuration.getConfigurationFiltered(translation).keySet());
+		assertEquals(allowed, configuration.getConfigurationActive(translation).keySet());
+		assertEquals(allowed, configuration.getConfigurationVisible(translation).keySet());
+		assertEquals(rules.keySet(), configuration.getConfigurationFiltered(item("repo-a")).keySet());
+	}
+
+	@Test
 	void preservesLenientActiveAndStrictParsingAndRecoversAfterFailure() {
 		CmsItemPublish item = item("repo-a");
 		CmsItemId itemId = item.getId();
