@@ -15,7 +15,7 @@
  */
 package se.simonsoft.cms.publish.rest.config;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.Assert.*;
 import static org.mockito.Mockito.*;
 
 import java.util.Map;
@@ -23,32 +23,32 @@ import java.util.Map;
 import io.smallrye.config.ConfigValidationException;
 import io.smallrye.config.PropertiesConfigSource;
 import io.smallrye.config.SmallRyeConfigBuilder;
-import org.junit.jupiter.api.Test;
+import org.junit.Test;
 
 import se.simonsoft.cms.item.impl.CmsItemIdArg;
 import se.simonsoft.cms.publish.config.item.CmsItemPublish;
 
-class PublishRuntimeConfigTest {
+public class PublishRuntimeConfigTest {
 
 	@Test
-	void missingAndEmptyBucketsKeepTheLegacyDefault() {
+	public void missingAndEmptyBucketsKeepTheLegacyDefault() {
 		assertBucket("cms-automation", Map.of("cms.cloudid", "test-cloud"));
 		assertBucket("cms-automation", Map.of("cms.cloudid", "test-cloud", "cms.publish.bucket", ""));
 	}
 
 	@Test
-	void usesTheConfiguredBucketAndCloudId() {
+	public void usesTheConfiguredBucketAndCloudId() {
 		assertBucket("custom-bucket", Map.of("cms.cloudid", "test-cloud", "cms.publish.bucket", "custom-bucket"));
 	}
 
 	@Test
-	void cloudIdHasNoProductionDefault() {
+	public void cloudIdHasNoProductionDefault() {
 		assertThrows(ConfigValidationException.class, () -> configuration(Map.of()));
 		assertThrows(ConfigValidationException.class, () -> configuration(Map.of("cms.cloudid", "")));
 	}
 
 	@Test
-	void misspelledSettingsAreRejected() {
+	public void misspelledSettingsAreRejected() {
 		assertThrows(ConfigValidationException.class, () -> configuration(
 				Map.of("cms.cloudid", "test-cloud", "cms.publish.buket", "wrong")));
 	}
