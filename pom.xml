@@ -11,7 +11,7 @@
 	
 	<!-- The modules have independent parents. Jenkins reads the development line for config and REST here. -->
 	<properties>
-		<revision>1.4-SNAPSHOT</revision>
+		<revision>2.0-SNAPSHOT</revision>
 	</properties>
 	
 	<modules>
