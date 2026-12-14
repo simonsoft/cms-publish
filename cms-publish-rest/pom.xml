@@ -77,13 +77,13 @@
 		<dependency>
 		    <groupId>se.simonsoft</groupId>
 		    <artifactId>cms-release</artifactId>
-		    <version>3.3-PR86-SNAPSHOT</version>
+		    <version>4.0-SNAPSHOT</version>
 		</dependency>
 		
 		<dependency>
 		    <groupId>se.simonsoft</groupId>
 		    <artifactId>cms-reporting</artifactId>
-		    <version>2.3-PR15-SNAPSHOT</version>
+		    <version>3.0-SNAPSHOT</version>
 		</dependency>
 
 		<dependency>
