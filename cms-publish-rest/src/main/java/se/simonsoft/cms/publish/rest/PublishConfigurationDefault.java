@@ -25,9 +25,9 @@ import java.util.Map.Entry;
 import java.util.Set;
 import java.util.TreeMap;
 
+import io.smallrye.common.annotation.Identifier;
 import jakarta.enterprise.context.RequestScoped;
 import jakarta.inject.Inject;
-import jakarta.inject.Named;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -74,7 +74,7 @@ public class PublishConfigurationDefault implements PublishConfiguration {
 
 	@Inject
 	public PublishConfigurationDefault(
-			@Named("global") CmsRepositoryLookup repositoryLookup,
+			@Identifier("global") CmsRepositoryLookup repositoryLookup,
 			List<PublishConfigFilter> filters,
 			ObjectReader reader
 			) {
