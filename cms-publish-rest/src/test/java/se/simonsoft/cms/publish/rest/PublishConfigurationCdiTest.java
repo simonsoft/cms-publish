@@ -27,10 +27,10 @@ import com.fasterxml.jackson.databind.ObjectReader;
 import io.quarkus.arc.Arc;
 import io.quarkus.arc.ClientProxy;
 import io.quarkus.test.component.QuarkusComponentTest;
+import io.smallrye.common.annotation.Identifier;
 import jakarta.enterprise.context.RequestScoped;
 import jakarta.enterprise.inject.Produces;
 import jakarta.inject.Inject;
-import jakarta.inject.Named;
 import jakarta.inject.Singleton;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -196,12 +196,12 @@ class PublishConfigurationCdiTest {
 
 		@Produces
 		@Singleton
-		@Named("global")
+		@Identifier("global")
 		CmsRepositoryLookup globalLookup() {
 			return globalLookup;
 		}
 
-		// A separate default lookup ensures that removing @Named("global") cannot silently pass.
+		// A separate default lookup ensures that removing @Identifier("global") cannot silently pass.
 		@Produces
 		@Singleton
 		CmsRepositoryLookup repositoryLookup() {
